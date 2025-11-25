@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 15s
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    jsonData:
+      httpMethod: POST
+      tlsSkipVerify: false
+    secureJsonData:
+      basicAuthUser: ""
+      basicAuthPassword: ""

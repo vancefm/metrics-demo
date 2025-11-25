@@ -1,0 +1,78 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "name": "CPU Usage",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "avg(rate(container_cpu_usage_seconds_total{image!=\"\"}[5m])) by (container_name)",
+            "legendFormat": "{{container_name}}",
+            "refId": "A"
+          }
+        ],
+        "type": "timeseries"
+      },
+      {
+        "name": "Memory Usage",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "avg(container_memory_usage_bytes{image!=\"\"}) by (container_name)",
+            "legendFormat": "{{container_name}}",
+            "refId": "B"
+          }
+        ],
+        "type": "timeseries"
+      }
+    ]
+  },
+  "title": "Prometheus Metrics Dashboard",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "CPU Usage",
+      "targets": [
+        {
+          "expr": "avg(rate(container_cpu_usage_seconds_total{image!=\"\"}[5m])) by (container_name)",
+          "legendFormat": "{{container_name}}",
+          "refId": "A"
+        }
+      ],
+      "xaxis": {
+        "mode": "time"
+      },
+      "yaxes": [
+        {
+          "format": "percent",
+          "label": "CPU Usage",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Memory Usage",
+      "targets": [
+        {
+          "expr": "avg(container_memory_usage_bytes{image!=\"\"}) by (container_name)",
+          "legendFormat": "{{container_name}}",
+          "refId": "B"
+        }
+      ],
+      "xaxis": {
+        "mode": "time"
+      },
+      "yaxes": [
+        {
+          "format": "bytes",
+          "label": "Memory Usage",
+          "min": 0
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 26,
+  "version": 1
+}

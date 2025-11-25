@@ -1,0 +1,30 @@
+groups:
+  - name: system_alerts
+    interval: 30s
+    rules:
+      - alert: HighCPUUsage
+        expr: sum(rate(container_cpu_usage_seconds_total[5m])) by (instance) > 0.8
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: High CPU usage detected
+          description: "CPU usage is above 80% for more than 5 minutes on instance {{ $labels.instance }}"
+
+      - alert: HighMemoryUsage
+        expr: sum(container_memory_usage_bytes) by (instance) > 0.8 * sum(container_spec_memory_limit_bytes) by (instance)
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: High Memory usage detected
+          description: "Memory usage is above 80% on instance {{ $labels.instance }}"
+
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_avail_bytes / node_filesystem_size_bytes) < 0.1
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: Low disk space
+          description: "Disk space is below 10% on instance {{ $labels.instance }}"
